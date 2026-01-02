@@ -1,0 +1,271 @@
+div.wpforms-container-full .wpforms-form .wpforms-field-description.wpforms-disclaimer-description {
+  overflow-y: auto;
+}
+
+div.wpforms-container.wpforms-container-full, div.wpforms-confirmation-container-full {
+  margin: 40px auto 40px 0;
+  /*max-width: 700px;*/
+}
+
+div.wpforms-confirmation-container-full {
+  background-color: #00A550;
+  border: none;
+}
+
+div.wpforms-confirmation-container-full p {
+  color: white;
+}
+
+div.wpforms-container-full .wpforms-form button[type="submit"] {
+  background-color: #b6006c;
+  border: none;
+  border-radius: 0px;
+  color: white;
+  font-weight: bold;
+  font-size: 2rem;
+  padding: 1rem 2rem;
+}
+
+div.wpforms-container-full .wpforms-form button[type="submit"]:hover {
+  background-color: #2d7d9e;
+  border: none;
+}
+
+div.wpforms-container-full .wpforms-form input[type=submit]:disabled, div.wpforms-container-full .wpforms-form button[type=submit]:disabled, div.wpforms-container-full .wpforms-form .wpforms-page-button:disabled {
+  background-color: #2d7d9e;
+  border: none;
+}
+
+div.wpforms-container-full .wpforms-form .donation-amount {
+  padding-top: 0;
+}
+
+div.wpforms-container-full .wpforms-form .donation-amount input[type=radio] {
+  height: 0;
+  opacity: 0;
+  width: 0;
+}
+
+div.wpforms-container-full .wpforms-form .donation-amount input[type=radio]:checked + label {
+  background-color: #b6006c;
+  border: 1px solid #84cfeb;
+  color: white;
+}
+
+div.wpforms-container-full .wpforms-form .donation-amount li {
+  display: block;
+}
+@media (min-width: 992px) {
+  div.wpforms-container-full .wpforms-form .donation-amount li {
+    display: inline-block;
+  }
+}
+
+div.wpforms-container-full .wpforms-form .donation-amount label {
+  border: solid 1px #58585B;
+  border-radius: 6px;
+  color: #58585B;
+  cursor: pointer;
+  display: block;
+  font-size: 29px;
+  padding: 12px;
+  width: 100%;
+  text-align: center;
+}
+@media (min-width: 992px) {
+  div.wpforms-container-full .wpforms-form .donation-amount label {
+    font-size: 2.5rem;
+    padding: 3rem 0.5rem;
+    min-width: 10rem;
+  }
+}
+
+div.wpforms-container-full .wpforms-form .donation-amount label {
+  background-color: #fff;
+}
+div.wpforms-container-full .wpforms-form .donation-amount label:hover {
+  background-color: #b6006c;
+  color: #fff;
+}
+
+@media (min-width: 992px) {
+  div.wpforms-container-full .wpforms-form .donation-amount ul li {
+    line-height: 1em;
+    margin-right: 1rem !important;
+  }
+}
+
+div.wpforms-container-full .wpforms-form p.donation-gift-aid-declaration {
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+div.wpforms-container-full .wpforms-form p.donation-gift-aid-link {
+  font-size: 16px !important;
+  font-weight: 500;
+}
+
+div.wpforms-container-full .wpforms-form h3 {
+  border-bottom: 1px #ebebeb solid;
+  color: #b6006c;
+  font-size: 1.5rem;
+  font-weight: 500;
+  padding: 10px 10px 10px 0;
+}
+
+div.wpforms-container-full .wpforms-form .wpforms-field-description.wpforms-disclaimer-description {
+  border: none;
+  height: auto;
+  padding: 0;
+}
+
+div.wpforms-container-full .wpforms-form .donation-select-full-width select.wpforms-field-medium {
+  max-width: 100%;
+}
+
+div.wpforms-container-full .wpforms-form select.wpforms-field-large,
+div.wpforms-container-full .wpforms-form select.wpforms-field-medium,
+div.wpforms-container-full .wpforms-form select.wpforms-field-small,
+div.wpforms-container-full .wpforms-form select.wpforms-field-address-country {
+  /*background-image: url(/wp-content/themes/astra-child/thankq/images/chevron-down.svg);*/
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-size: 20px 20px;
+}
+
+.wpforms-field-limit-text {
+  display: none;
+}
+
+.direct-debit-guarantee {
+  border-bottom: 1px dashed #2d7d9e !important;
+  color: #2d7d9e;
+  cursor: pointer;
+}
+
+.direct-debit-guarantee:hover {
+  border-bottom-color: #84cfeb !important;
+  color: #84cfeb;
+}
+
+.donation-direct-debit-explanation details {
+  font-size: 12px !important;
+  margin-top: 15px !important;
+}
+
+.donation-direct-debit-explanation details p {
+  margin-bottom: 10px !important;
+}
+
+.donation-direct-debit-explanation details summary {
+  font-size: 16px !important;
+}
+
+.donation-direct-debit-explanation summary {
+  list-style-image: none;
+}
+
+.donation-direct-debit-explanation summary::-webkit-details-marker {
+  display:none;
+}
+
+@media only screen and (min-width: 600px) {
+  div.wpforms-container-full .wpforms-form .donation-frequency {
+    min-width: 180px;
+  }
+
+  div.wpforms-container-full .wpforms-form .donation-monthly-start-date,
+  div.wpforms-container-full .wpforms-form .donation-quarterly-start-date {
+    min-width: 300px;
+  }
+
+  div.wpforms-container-full .wpforms-form .donation-frequency label.wpforms-field-label,
+  div.wpforms-container-full .wpforms-form .donation-monthly-start-date label.wpforms-field-label,
+  div.wpforms-container-full .wpforms-form .donation-quarterly-start-date label.wpforms-field-label {
+    display: inline-block;
+    padding-right: 10px;
+  }
+
+  div.wpforms-container-full .donation-frequency.wpforms-field.wpforms-field-select-style-classic select {
+    display: inline-block;
+    max-width: 120px;
+  }
+
+  div.wpforms-container-full .donation-monthly-start-date.wpforms-field.wpforms-field-select-style-classic select {
+    display: inline-block;
+    max-width: 200px;
+  }
+
+  div.wpforms-container-full .donation-monthly-start-date.wpforms-field.wpforms-field-select-style-classic select,
+  div.wpforms-container-full .donation-quarterly-start-date.wpforms-field.wpforms-field-select-style-classic select {
+    display: inline-block;
+    max-width: 260px;
+  }
+}
+
+.wpforms-hidden {
+  display: none !important;
+}
+
+#complete-your-donation-message {
+  color: #b6006c;
+  font-weight: bold;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: row;
+  column-gap: 1rem;
+  align-items: center;
+}
+#complete-your-donation-message a {
+  font-size: 0.8rem;
+  background-color: #2D7D9E;
+  color: #fff;
+  padding: 0 0.5rem;
+  border-radius: 0.25rem;
+}
+
+/* Sections */
+.wpforms-field {
+  background-color: #f7f7f7 !important;
+  padding: 1rem !important;
+}
+.wpforms-field-divider {
+  border-radius: 1rem 1rem 0 0 !important;
+  border: 1px solid #fff !important;
+}
+.wpforms-field-divider h3 > .section-number {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  display: inline-block;
+  text-align: center;
+  margin-right: 0.5rem;
+}
+.wpforms-field:not(.wpforms-field-hidden) + .wpforms-field-divider {
+  margin-top: 1rem;
+}
+.wpforms-disclaimer-description {
+  background-color: transparent !important;
+}
+
+/* Gift aid logo */
+.wpforms-form .wpforms-field.gift-aid {
+  position: relative;
+}
+.wpforms-form .wpforms-field .gift-aid-logo {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 10rem;
+  height: 10rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* Layout fields */
+.wpforms-form .wpforms-field-layout {
+  padding: 0 !important;
+}
