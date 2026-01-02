@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="">
+
+        <title></title>
+
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=Open+sans&display=swap" rel="stylesheet" />
+
+        <!-- CSS -->
+        <link rel="preload" as="style" href="https://events.womensaid.org.uk/build/frontend/assets/frontend-CbDBnOCA.css" /><link rel="modulepreload" href="https://events.womensaid.org.uk/build/frontend/assets/frontend-l0sNRNKZ.js" /><link rel="stylesheet" href="https://events.womensaid.org.uk/build/frontend/assets/frontend-CbDBnOCA.css" data-navigate-track="reload" /><script type="module" src="https://events.womensaid.org.uk/build/frontend/assets/frontend-l0sNRNKZ.js" data-navigate-track="reload"></script>
+
+        
+        <!-- Loading "global" pixels -->
+
+        <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}[wire\:cloak] {display: none !important;}</style>
+</head>
+    <body>
+        <div class="border-b-gray-200 border-b">
+    <div class="container mx-auto px-4">
+        <div id="top-menu" class="inline-menu text-sm py-2 hidden lg:flex flex-row justify-between items-center">
+            <div class="flex flex-row gap-2 text-gray-300">
+                <a href="https://www.facebook.com/womensaid/" target="_blank"><svg class="w-4 h-4 hover:text-primary" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.1.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M400 32H48A48 48 0 0 0 0 80v352a48 48 0 0 0 48 48h137.25V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.27c-30.81 0-40.42 19.12-40.42 38.73V256h68.78l-11 71.69h-57.78V480H400a48 48 0 0 0 48-48V80a48 48 0 0 0-48-48z"/></svg></a>
+                <a href="https://twitter.com/womensaid" target="_blank"><svg class="w-4 h-4 hover:text-primary" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a>
+                <a href="https://www.instagram.com/womens_aid" target="_blank"><svg class="w-4 h-4 hover:text-primary" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+                <a href="https://www.tiktok.com/@womens_aid" target="_blank"><svg class="w-4 h-4 hover:text-primary" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a>
+            </div>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/research/"
+                            >
+                Our research
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/about-us/press-office/"
+                            >
+                Press Office
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/jobs/"
+                            >
+                Jobs
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/training/"
+                            >
+                Training
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/members-area/"
+                            >
+                Members
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/survivors-forum-2/"
+                            >
+                Survivors&#039; Forum
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-help/"
+                            >
+                Get Help
+                            </a>
+                    </li>
+    </ul>
+                    </div>
+    </div>
+</div>
+        <div class="border-b-gray-200 border-b">
+    <div class="container mx-auto flex flex-row px-4">
+        <div id="nav-menu" class="inline-menu hidden lg:flex flex-row gap-4 py-6 items-center w-full">
+            <img class="h-12" src="https://events.womensaid.org.uk/images/logo.svg" />
+            <div class="flex flex-row grow menu justify-end">
+                                    <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/"
+                            >
+                Information and support
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/"
+                            >
+                I need help
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/survivors-forum-3/"
+                            >
+                Survivors&amp;apos; Forum
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/the-survivors-handbook/"
+                            >
+                The Survivor&amp;apos;s Handbook
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/friends-and-family/"
+                            >
+                Friends and Family Handbook
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/womens-aid-directory/"
+                            >
+                Find your local service
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/survivors-stories/"
+                            >
+                Survivors&amp;apos; stories
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/children-and-young-people/"
+                            >
+                Children and young people
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/useful-links/"
+                            >
+                Useful links
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/downloads-and-resources/"
+                            >
+                Downloads and resources
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/"
+                            >
+                I work with survivors
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/dedicated-service-for-professionals/"
+                            >
+                Dedicated service for professionals
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/no-woman-turned-away/"
+                            >
+                No Woman Turned Away
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/routes-to-support/"
+                            >
+                Routes to Support
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/gold-book-online/"
+                            >
+                The UK Gold Book Online
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/about-domestic-abuse/"
+                            >
+                About domestic abuse
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/"
+                            >
+                What is domestic abuse?
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/recognising-domestic-abuse/"
+                            >
+                Recognising domestic abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/the-survivors-handbook/am-i-in-an-abusive-relationship/"
+                            >
+                I&amp;apos;m not sure if my relationship is healthy
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/myths/"
+                            >
+                Myths about domestic abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/how-common-is-domestic-abuse/"
+                            >
+                How common is domestic abuse?
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/the-impact-of-domestic-abuse/"
+                            >
+                The impact of domestic abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/the-survivors-handbook/im-worried-about-someone-else/"
+                            >
+                I am worried about someone else
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/"
+                            >
+                What we do
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-survivors/"
+                            >
+                Supporting survivors
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-survivors/flexible-fund/"
+                            >
+                Flexible Fund
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/"
+                            >
+                Information and support on domestic abuse
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-our-members/"
+                            >
+                Supporting our members
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-our-members/travel-to-refuge/"
+                            >
+                Travel to refuge
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/national-quality-standards/"
+                            >
+                National Quality Standards
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-children-and-young-people/"
+                            >
+                Supporting children and young people
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-the-sector/"
+                            >
+                Supporting the sector
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/ontrack/"
+                            >
+                On Track
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/councillors-and-commissioners/"
+                            >
+                Councillors and Commissioners
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/councillors-and-commissioners/commissioning-learning-hub-2/"
+                            >
+                Commissioning Learning Hub
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/councillors-and-commissioners/take-action/"
+                            >
+                Take Action
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/councillors-and-commissioners/councillor-network/"
+                            >
+                The Domestic Abuse Councillor Network
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/campaigning-and-influencing/"
+                            >
+                Campaigning and influencing
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/appg/"
+                            >
+                APPG on Domestic Violence and Abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/domestic-abuse-bill/"
+                            >
+                Domestic Abuse Act
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/training/"
+                            >
+                Training and education
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/research/"
+                            >
+                Our research
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/research/domestic-abuse-the-facts/"
+                            >
+                Domestic abuse, the facts
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/research/about-womens-aid-research-and-data/"
+                            >
+                About  Women&amp;apos;s Aid research and data
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/research-and-reports/"
+                            >
+                Research and Reports
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/research/safe-blog/"
+                            >
+                Safe: latest research and initiatives
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/"
+                            >
+                Get involved
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/"
+                            >
+                Campaign
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/hear-them-or-grieve-them/"
+                            >
+                Hear Them or Grieve Them
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/the-monster-who-came-to-tea/"
+                            >
+                Speak up with Women&amp;apos;s Aid
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/campaign-champions/"
+                            >
+                Campaign Champions
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/fundraise/"
+                            >
+                Fundraise
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/fundraise/stepforwardchallenge/"
+                            >
+                Women&amp;apos;s Aid Step Forward Challenge
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/education-and-public-awareness/"
+                            >
+                Raise awareness
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/?page_id=22435"
+                            >
+                Come Together to End Domestic Abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/50th-birthday/"
+                            >
+                Women&amp;apos;s Aid turns 50
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/change-that-lasts/"
+                            >
+                Change That Lasts
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/give/"
+                            >
+                Give
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/give/become-a-corporate-partner/"
+                            >
+                Become a corporate partner
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/become-a-member-service/"
+                            >
+                Become a Member Service
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/events/"
+                            >
+                Events
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/national-conference/"
+                            >
+                National Conference
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/cover-your-tracks-online/"
+                            >
+                Cover your tracks
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/donate/"
+                            >
+                Donate
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/native-wordpress/"
+                            >
+                Native WordPress
+                            </a>
+                    </li>
+    </ul>
+                            </div>
+        </div>
+    </div>
+</div>
+        <div id="mobile-menu" class="">
+    <div class="container mx-auto flex flex-col lg:hidden py-4 space-y-8 px-4">
+        <div class="flex flex-row text-sm justify-between">
+            <a href="https://womensaid.org.uk/information-support" class="px-4 py-2 text-white bg-primary">Get Help</a>
+            <a href="https://womensaid.org.uk/donate" class="px-4 py-2 text-white bg-primary">Donate</a>
+            <a href="#" class="px-4 py-2 text-white bg-light-blue">Accessibility</a>
+        </div>
+        <div class="flex flex-row justify-between">
+            <img class="h-12" src="https://events.womensaid.org.uk/images/logo.svg" />
+            <div class="text-lg bg-primary text-white relative menu" x-data="{ open: false }">
+
+                <div class="navigation bg-primary bg-primary text-white w-fit whitespace-nowrap shadow-xl absolute right-0 text-xl z-10">
+                    <button class="" x-on:click="open = !open" x-bind:class="open ? 'open' : ''"><svg class="w-4 h-4 w-8 h-8 absolute top-2 right-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+</svg></button>
+                                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Information and support
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                I need help
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/survivors-forum-3/"
+                            >
+                Survivors&amp;apos; Forum
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/the-survivors-handbook/"
+                            >
+                The Survivor&amp;apos;s Handbook
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/friends-and-family/"
+                            >
+                Friends and Family Handbook
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/womens-aid-directory/"
+                            >
+                Find your local service
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/survivors-stories/"
+                            >
+                Survivors&amp;apos; stories
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/children-and-young-people/"
+                            >
+                Children and young people
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/useful-links/"
+                            >
+                Useful links
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/downloads-and-resources/"
+                            >
+                Downloads and resources
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                I work with survivors
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/dedicated-service-for-professionals/"
+                            >
+                Dedicated service for professionals
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/no-woman-turned-away/"
+                            >
+                No Woman Turned Away
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/routes-to-support/"
+                            >
+                Routes to Support
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/gold-book-online/"
+                            >
+                The UK Gold Book Online
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                About domestic abuse
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/"
+                            >
+                What is domestic abuse?
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/recognising-domestic-abuse/"
+                            >
+                Recognising domestic abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/the-survivors-handbook/am-i-in-an-abusive-relationship/"
+                            >
+                I&amp;apos;m not sure if my relationship is healthy
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/myths/"
+                            >
+                Myths about domestic abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/how-common-is-domestic-abuse/"
+                            >
+                How common is domestic abuse?
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/the-impact-of-domestic-abuse/"
+                            >
+                The impact of domestic abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/the-survivors-handbook/im-worried-about-someone-else/"
+                            >
+                I am worried about someone else
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                What we do
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Supporting survivors
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-survivors/flexible-fund/"
+                            >
+                Flexible Fund
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/"
+                            >
+                Information and support on domestic abuse
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Supporting our members
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-our-members/travel-to-refuge/"
+                            >
+                Travel to refuge
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/national-quality-standards/"
+                            >
+                National Quality Standards
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-children-and-young-people/"
+                            >
+                Supporting children and young people
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Supporting the sector
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/ontrack/"
+                            >
+                On Track
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Councillors and Commissioners
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/councillors-and-commissioners/commissioning-learning-hub-2/"
+                            >
+                Commissioning Learning Hub
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/councillors-and-commissioners/take-action/"
+                            >
+                Take Action
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/councillors-and-commissioners/councillor-network/"
+                            >
+                The Domestic Abuse Councillor Network
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Campaigning and influencing
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/appg/"
+                            >
+                APPG on Domestic Violence and Abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/domestic-abuse-bill/"
+                            >
+                Domestic Abuse Act
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/training/"
+                            >
+                Training and education
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Our research
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/research/domestic-abuse-the-facts/"
+                            >
+                Domestic abuse, the facts
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/research/about-womens-aid-research-and-data/"
+                            >
+                About  Women&amp;apos;s Aid research and data
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/research-and-reports/"
+                            >
+                Research and Reports
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/research/safe-blog/"
+                            >
+                Safe: latest research and initiatives
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Get involved
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Campaign
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/hear-them-or-grieve-them/"
+                            >
+                Hear Them or Grieve Them
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/the-monster-who-came-to-tea/"
+                            >
+                Speak up with Women&amp;apos;s Aid
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/campaign-champions/"
+                            >
+                Campaign Champions
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Fundraise
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/fundraise/stepforwardchallenge/"
+                            >
+                Women&amp;apos;s Aid Step Forward Challenge
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                            x-data="{open: false}"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                  href="#" x-on:click="open = !open"
+                            >
+                Raise awareness
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+</svg>                                                </a>
+                            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/?page_id=22435"
+                            >
+                Come Together to End Domestic Abuse
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/50th-birthday/"
+                            >
+                Women&amp;apos;s Aid turns 50
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/change-that-lasts/"
+                            >
+                Change That Lasts
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/give/"
+                            >
+                Give
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/give/become-a-corporate-partner/"
+                            >
+                Become a corporate partner
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/become-a-member-service/"
+                            >
+                Become a Member Service
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/events/"
+                            >
+                Events
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/national-conference/"
+                            >
+                National Conference
+                            </a>
+                    </li>
+    </ul>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/cover-your-tracks-online/"
+                            >
+                Cover your tracks
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/donate/"
+                            >
+                Donate
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/native-wordpress/"
+                            >
+                Native WordPress
+                            </a>
+                    </li>
+    </ul>
+                                    </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+        <!-- Loading "global" pixels -->
+
+        <div wire:snapshot="{&quot;data&quot;:{&quot;filters&quot;:[{&quot;type&quot;:&quot;all&quot;,&quot;date&quot;:&quot;all&quot;},{&quot;s&quot;:&quot;arr&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;GZRM7i4Lgr3PtxpIdgyf&quot;,&quot;name&quot;:&quot;public.events&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;},&quot;checksum&quot;:&quot;82dd6080cc2cb6da6900406212aa044df62dd65646ca6c1bdc50b19742642bf6&quot;}" wire:effects="[]" wire:id="GZRM7i4Lgr3PtxpIdgyf">
+    <div class="bg-dark text-white p-4 space-y-8 lg:space-y-4">
+        <div class="justify-center flex flex-col lg:flex-row gap-2 text-center lg:text-left">
+
+            <!-- Event types -->
+            <label wire:model="filters.type" wire:click="filter" class="rounded-xl bg-primary-hover text-white py-2 px-8 block hover:bg-primary-hover cursor-pointer">All types <input class="hidden" type="radio" name="filters[type]" value="all" /> </label>
+                                            <label wire:model="filters.type" wire:click="filter"  class="rounded-xl bg-primary/50 text-white py-2 px-8 block hover:bg-primary-hover cursor-pointer">Only Runs <input class="hidden" type="radio" name="filters[type]" value="1" /></label>
+            
+        </div>
+
+        <div class="justify-center flex flex-col lg:flex-row gap-2 text-center lg:text-left">
+
+            <!-- Event dates -->
+            <label wire:model="filters.date" wire:click="filter" class="rounded-xl bg-primary-hover text-white py-2 px-8 block hover:bg-primary-hover cursor-pointer">All dates <input class="hidden" type="radio" name="filters[date]" value="all" /> </label>
+                                            <label wire:model="filters.date" wire:click="filter" class="rounded-xl bg-primary/50 text-white py-2 px-8 block hover:bg-primary-hover cursor-pointer">Only March 2026 <input class="hidden" type="radio" name="filters[date]" value="3-2026" /> </label>
+                                            <label wire:model="filters.date" wire:click="filter" class="rounded-xl bg-primary/50 text-white py-2 px-8 block hover:bg-primary-hover cursor-pointer">Only April 2026 <input class="hidden" type="radio" name="filters[date]" value="4-2026" /> </label>
+                                            <label wire:model="filters.date" wire:click="filter" class="rounded-xl bg-primary/50 text-white py-2 px-8 block hover:bg-primary-hover cursor-pointer">Only May 2026 <input class="hidden" type="radio" name="filters[date]" value="5-2026" /> </label>
+            
+        </div>
+    </div>
+
+    <div class="container mx-auto px-2 xl:px-0 my-4">
+
+        
+            <div class=" grid grid-cols-1 xl:grid-cols-3 my-4 gap-4">
+
+                                    <div class="w-full flex flex-col bg-primary border border-primary rounded-lg text-center text-white">
+                        <a href="https://events.womensaid.org.uk/bath-half-2026" class="text-2xl p-2 block font-bold">Bath Half 2026</a>
+                        <div class="grow flex flex-row gap-2 mb-2 justify-center">
+                            <p>Run</p>
+                            <p>15th March 2026</p>
+                        </div>
+                        <div class="relative rounded-b-lg w-full aspect-video ">
+                            <a class="w-full block flex justify-center align-middle" href="https://events.womensaid.org.uk/bath-half-2026">
+                                <img class="rounded-b-lg" src="https://events.womensaid.org.uk/storage/events/banner/01K09DC6ZRZT6HRNW7WBAGA8FC.jpg" />
+                            </a>
+                            <div class="absolute flex flex-row justify-center gap-4 bottom-0 w-full bg-dark/50 p-4">
+                                                                <a class="button text-center inline-block text-white font-bold p-2 rounded whitespace-nowrap hover:bg-primary-hover hover:cursor-pointer bg-dark" href="https://events.womensaid.org.uk/bath-half-2026">More details</a>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="w-full flex flex-col bg-primary border border-primary rounded-lg text-center text-white">
+                        <a href="https://events.womensaid.org.uk/london-landmarks-half-marathon-2026" class="text-2xl p-2 block font-bold">London Landmarks Half Marathon 2026 </a>
+                        <div class="grow flex flex-row gap-2 mb-2 justify-center">
+                            <p>Run</p>
+                            <p>12th April 2026</p>
+                        </div>
+                        <div class="relative rounded-b-lg w-full aspect-video ">
+                            <a class="w-full block flex justify-center align-middle" href="https://events.womensaid.org.uk/london-landmarks-half-marathon-2026">
+                                <img class="rounded-b-lg" src="https://events.womensaid.org.uk/storage/events/banner/01JY6P455RWZN7A5M3K7H8HECC.jpg" />
+                            </a>
+                            <div class="absolute flex flex-row justify-center gap-4 bottom-0 w-full bg-dark/50 p-4">
+                                                                <a class="button text-center inline-block text-white font-bold p-2 rounded whitespace-nowrap hover:bg-primary-hover hover:cursor-pointer bg-dark" href="https://events.womensaid.org.uk/london-landmarks-half-marathon-2026">More details</a>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="w-full flex flex-col bg-primary border border-primary rounded-lg text-center text-white">
+                        <a href="https://events.womensaid.org.uk/london-marathon-2026" class="text-2xl p-2 block font-bold">London Marathon 2026</a>
+                        <div class="grow flex flex-row gap-2 mb-2 justify-center">
+                            <p>Run</p>
+                            <p>26th April 2026</p>
+                        </div>
+                        <div class="relative rounded-b-lg w-full aspect-video ">
+                            <a class="w-full block flex justify-center align-middle" href="https://events.womensaid.org.uk/london-marathon-2026">
+                                <img class="rounded-b-lg" src="https://events.womensaid.org.uk/storage/events/banner/01JSKGT26PSZJ2Y50YJBQDQ9SV.png" />
+                            </a>
+                            <div class="absolute flex flex-row justify-center gap-4 bottom-0 w-full bg-dark/50 p-4">
+                                                                <a class="button text-center inline-block text-white font-bold p-2 rounded whitespace-nowrap hover:bg-primary-hover hover:cursor-pointer bg-dark" href="https://events.womensaid.org.uk/london-marathon-2026">More details</a>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="w-full flex flex-col bg-primary border border-primary rounded-lg text-center text-white">
+                        <a href="https://events.womensaid.org.uk/great-bristol-10k-2026" class="text-2xl p-2 block font-bold">Great Bristol 10k 2026</a>
+                        <div class="grow flex flex-row gap-2 mb-2 justify-center">
+                            <p>Run</p>
+                            <p>10th May 2026</p>
+                        </div>
+                        <div class="relative rounded-b-lg w-full aspect-video ">
+                            <a class="w-full block flex justify-center align-middle" href="https://events.womensaid.org.uk/great-bristol-10k-2026">
+                                <img class="rounded-b-lg" src="https://events.womensaid.org.uk/storage/events/banner/01K8TEKY5GYVKH9NX8XN19NVYX.jpg" />
+                            </a>
+                            <div class="absolute flex flex-row justify-center gap-4 bottom-0 w-full bg-dark/50 p-4">
+                                                                        <a href="https://events.womensaid.org.uk/great-bristol-10k-2026#form" class="button text-center inline-block bg-primary text-white font-bold p-2 rounded whitespace-nowrap hover:bg-primary-hover hover:cursor-pointer">Apply Now!</a>
+                                                                        <a class="button text-center inline-block text-white font-bold p-2 rounded whitespace-nowrap hover:bg-primary-hover hover:cursor-pointer bg-dark" href="https://events.womensaid.org.uk/great-bristol-10k-2026">More details</a>
+                            </div>
+                        </div>
+                    </div>
+                                    <div class="w-full flex flex-col bg-primary border border-primary rounded-lg text-center text-white">
+                        <a href="https://events.womensaid.org.uk/great-bristol-half-marathon-2026" class="text-2xl p-2 block font-bold">Great Bristol Half Marathon 2026</a>
+                        <div class="grow flex flex-row gap-2 mb-2 justify-center">
+                            <p>Run</p>
+                            <p>10th May 2026</p>
+                        </div>
+                        <div class="relative rounded-b-lg w-full aspect-video ">
+                            <a class="w-full block flex justify-center align-middle" href="https://events.womensaid.org.uk/great-bristol-half-marathon-2026">
+                                <img class="rounded-b-lg" src="https://events.womensaid.org.uk/storage/events/banner/01K8TF1NN6S2T2CX6RS1ESE9TJ.jpg" />
+                            </a>
+                            <div class="absolute flex flex-row justify-center gap-4 bottom-0 w-full bg-dark/50 p-4">
+                                                                <a class="button text-center inline-block text-white font-bold p-2 rounded whitespace-nowrap hover:bg-primary-hover hover:cursor-pointer bg-dark" href="https://events.womensaid.org.uk/great-bristol-half-marathon-2026">More details</a>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        
+        <div class="flex flex-col justify-center my-8 border-t py-4 gap-y-4">
+            <p class="text-light-blue text-2xl font-normal">Find your local race</p>
+            <p class="">Can’t find what you’re looking for? <span class="font-bold">Check out <a class="text-light-blue" href="https://www.womensaid.org.uk/get-involved/fundraise/regional-events/" target="_blank">runs by region</a></span> and represent <span class="font-bold">#TeamWomensAid</span> in your local area.</p>
+            <div>
+                <a href="https://www.womensaid.org.uk/get-involved/fundraise/regional-events/" target="_blank" class="button text-center inline-block bg-primary text-white font-bold p-2 rounded whitespace-nowrap hover:bg-primary-hover hover:cursor-pointer">Local events</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Loading "global" pixels -->
+
+        <div id="footer" class="bg-primary text-white">
+            <div class="container mx-auto flex flex-row flex-wrap gap-y-8 xl:flex-nowrap xl:gap-4 xl:justify-evenly py-10 px-4 lg:px-0">
+                <div id="footer-menu-footer-about-us-menu" class="footer-menu w-full lg:w-1/2 xl:w-1/4 px-4">
+            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/about-us/"
+                            >
+                About Us
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/about-us/what-we-believe/"
+                            >
+                What we believe
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/about-us/impact-reports/"
+                            >
+                Our Impact
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/about-us/finances/"
+                            >
+                Finances
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/about-us/contact/faqs/"
+                            >
+                FAQs
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/about-us/contact/"
+                            >
+                Contact us
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/about-us/press-office/"
+                            >
+                Media
+                            </a>
+                    </li>
+    </ul>
+    </div>
+                <div id="footer-menu-footer-information-menu" class="footer-menu w-full lg:w-1/2 xl:w-1/4 px-4">
+            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/"
+                            >
+                I need help
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/what-is-domestic-abuse/"
+                            >
+                What is domestic abuse?
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/the-survivors-handbook/"
+                            >
+                The Survivor’s Handbook
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/survivors-forum/"
+                            >
+                Survivors&#039; Forum
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/information-support/womens-aid-directory/"
+                            >
+                Find your local service
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/im-14-2/"
+                            >
+                I&#039;m 14+
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/im-under-18/"
+                            >
+                I&#039;m under 14
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/i-work-with-survivors/"
+                            >
+                I work with survivors
+                            </a>
+                    </li>
+    </ul>
+    </div>
+                <div id="footer-menu-footer-get-involved-menu" class="footer-menu w-full lg:w-1/2 xl:w-1/4 px-4">
+            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/"
+                            >
+                Get involved
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/give/"
+                            >
+                Give
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/fundraise/"
+                            >
+                Fundraise
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/campaign/"
+                            >
+                Campaign
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/education-and-public-awareness/"
+                            >
+                Raise awareness
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/events/"
+                            >
+                Events
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/get-involved/become-a-member-service/"
+                            >
+                Become a Member Service
+                            </a>
+                    </li>
+    </ul>
+    </div>
+                <div id="footer-menu-footer-for-professionals-menu" class="footer-menu w-full lg:w-1/2 xl:w-1/4 px-4">
+            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/"
+                            >
+                What we do
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-survivors/"
+                            >
+                Supporting survivors
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/supporting-the-sector/"
+                            >
+                Supporting the sector
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/campaigning-and-influencing/"
+                            >
+                Campaigning and influencing
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/training/"
+                            >
+                Training and education
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/what-we-do/research/"
+                            >
+                Research
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/members/members-area-home/"
+                            >
+                Members’ Area Home
+                            </a>
+                    </li>
+    </ul>
+    </div>
+            </div>
+
+            <div class="bg-dark text-white flex flex-col space-y-6 py-8 px-4 lg:px-0">
+                <div class="text-center text-lg">
+                    <p>© 2026 Women’s Aid Federation of England – Women’s Aid is a company limited by guarantee registered in England No: 3171880.</p>
+                    <p>Women’s Aid is a registered charity in England No. 1054154</p>
+                </div>
+                <div class="flex flex-row gap-2 text-white justify-center">
+                    <a class="p-2 bg-gray-400" href="https://www.facebook.com/womensaid/" target="_blank"><svg class="w-4 h-4" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"/></svg></a>
+                    <a class="p-2 bg-gray-400" href="https://twitter.com/womensaid" target="_blank"><svg class="w-4 h-4" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a>
+                    <a class="p-2 bg-gray-400" href="https://www.instagram.com/womens_aid" target="_blank"><svg class="w-4 h-4" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+                    <a class="p-2 bg-gray-400" href="https://www.tiktok.com/@womens_aid" target="_blank"><svg class="w-4 h-4" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a>
+                </div>
+
+                <div id="footer-menu-footer-submenu" class="footer-menu w-full lg:w-1/2 xl:w-1/4 px-4">
+            <ul x-show="open">
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/terms-conditions/"
+                            >
+                Terms and Conditions
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/privacy-cookie-notice/"
+                            >
+                Privacy and cookie notice
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/site-map/"
+                            >
+                Site map
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/protect-yourself-online/"
+                            >
+                Protect yourself Online
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/media/"
+                            >
+                Media
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/jobs/"
+                            >
+                Jobs
+                            </a>
+                    </li>
+            <li x-bind:class="open ? 'open' : ''"
+                    >
+            <a class="flex flex-row gap-2 items-center"
+                                   href="https://womensaid.org.uk/accessibility-guide/"
+                            >
+                Accessibility Guide
+                            </a>
+                    </li>
+    </ul>
+    </div>
+            </div>
+        </div>
+
+        <!-- Loading "global" pixels -->
+
+    
+        <div wire:snapshot="{&quot;data&quot;:{&quot;actioned&quot;:false,&quot;permissions&quot;:[{&quot;essential&quot;:[{&quot;name&quot;:&quot;Essential&quot;,&quot;description&quot;:&quot;Essential cookies are required to enable the basic features of this site, such as providing secure log-in or adjusting your consent preferences. These cookies do not store any personally identifiable data.&quot;,&quot;enabled&quot;:true,&quot;disabled&quot;:true,&quot;expanded&quot;:false,&quot;cookies&quot;:[[[{&quot;name&quot;:&quot;preferences&quot;,&quot;description&quot;:&quot;This cookie records your cookie preferences, without it we would not be able to remember your choices&quot;},{&quot;s&quot;:&quot;arr&quot;}]],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;analytical&quot;:[{&quot;name&quot;:&quot;Analytical&quot;,&quot;description&quot;:&quot;Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics such as the number of visitors, bounce rate, traffic source, etc.&quot;,&quot;enabled&quot;:false,&quot;disabled&quot;:false,&quot;expanded&quot;:false,&quot;cookies&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;marketing&quot;:[{&quot;name&quot;:&quot;Marketing&quot;,&quot;description&quot;:&quot;Marketing cookies are used to understand and analyse the key performance indexes of the website which helps in delivering a better user experience for the visitors.&quot;,&quot;enabled&quot;:false,&quot;disabled&quot;:false,&quot;expanded&quot;:false,&quot;cookies&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}]},{&quot;s&quot;:&quot;arr&quot;}],&quot;customising&quot;:false,&quot;showingMore&quot;:false},&quot;memo&quot;:{&quot;id&quot;:&quot;VX9pTnOdQ7Zxvh2gt8Zv&quot;,&quot;name&quot;:&quot;public.cookie-popup&quot;,&quot;path&quot;:&quot;\/&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;},&quot;checksum&quot;:&quot;5a16a369bc296fd8103f5d4ef7f60609acd468e70213c2b055881d53696d4906&quot;}" wire:effects="[]" wire:id="VX9pTnOdQ7Zxvh2gt8Zv" class="">
+
+            <div class="flex flex-col lg:flex-row w-full fixed bottom-0 left-0 p-4 gap-2 bg-white">
+            <div class="flex flex-col gap-4 grow">
+                <p class="font-bold">We value your privacy</p>
+                <p>This website uses cookies to improve your experience. We'll assume you're ok with this, but you can opt-out if you wish.  <a target="_blank" class="underline" href="https://www.womensaid.org.uk/privacy-cookie-notice/">Read More</a></p>
+            </div>
+            <div class="flex flex-row gap-2 w-content lg:w-auto items-center justify-end">
+                <a href="#" wire:click="customise()" class="w-1/3 lg:w-auto p-6 py-3 bg-gray-300 text-black font-bold whitespace-nowrap hover:bg-gray-300/25">Customise</a>
+                <a href="#" wire:click="savePreferences('none')" class="w-1/3 lg:w-auto p-6 py-3 bg-black text-white font-bold whitespace-nowrap hover:bg-back/25">Reject All</a>
+                <a href="#" wire:click="savePreferences('all')" class="w-1/3 lg:w-auto p-6 py-3 bg-primary text-white font-bold whitespace-nowrap hover:bg-primary/75">Accept All</a>
+            </div>
+        </div>
+    
+    <div class="hidden bg-primary/25 top-0 left-0 h-full w-full z-50">
+        <div class="absolute left-3 right-3 top-1/2 lg:left-1/2 lg:-translate-x-1/2 -translate-y-1/2 bg-white rounded-xl">
+            <div class="w-full border-b border-b-gray-200 p-4">
+                <p class="font-bold text-lg">Customise Consent Preferences</p>
+                <a wire:click="closeCustomisation()" href="#" class="absolute right-5 top-5"><svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/>
+</svg></a>
+            </div>
+            <div class="flex flex-col gap-2 p-4">
+                <div class="flex flex-col gap-2 text-gray-600 text-sm border-b border-b-gray-200 pb-2">
+                    <p>We use cookies to help you navigate efficiently and perform certain functions. You will find detailed information about all cookies under each consent category below.</p>
+                    <p>The cookies that are categorised as "Essential" are stored on your browser as they are essential for enabling the basic functionalities of the site.</p>
+
+                                            <a href="#" class="text-primary" wire:click="showMore()">Show more</a>
+                                    </div>
+
+                
+                    <div class="flex flex-row gap-2 w-full text-gray-600 text-sm border-b border-b-gray-200 pb-2 items-start">
+                        <a href="#" wire:click="toggleCategoryExpanded('essential')">
+
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M11.47 7.72a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 1 1-1.06 1.06L12 9.31l-6.97 6.97a.75.75 0 0 1-1.06-1.06l7.5-7.5Z" clip-rule="evenodd"/>
+</svg>                                                    </a>
+                        <div class="flex flex-col gap-2 w-full">
+                            <div class="flex flex-row gap-2">
+                                <p class="font-bold flex grow">Essential</p>
+                                <div>
+                                    <div wire:click="togglePermission('essential')" class="relative inline-block w-11 h-5">
+    <input checked id="switch-component" type="checkbox" class="peer appearance-none w-11 h-5 bg-slate-100 rounded-full checked:bg-primary/25 cursor-pointer transition-colors duration-300" disabled />
+    <label for="switch-component" class="absolute top-0 left-0 w-5 h-5 bg-white rounded-full border border-slate-300 shadow-sm transition-transform duration-300 peer-checked:translate-x-6 peer-checked:border-slate-800 cursor-pointer">
+        
+    </label>
+</div>
+                                </div>
+                            </div>
+                            <p>
+                                Essential cookies are required to enable the basic features of this site, such as providing secure log-in or adjusting your consent preferences. These cookies do not store any personally identifiable data.
+                            </p>
+
+                            
+                        </div>
+                    </div>
+
+                
+                    <div class="flex flex-row gap-2 w-full text-gray-600 text-sm border-b border-b-gray-200 pb-2 items-start">
+                        <a href="#" wire:click="toggleCategoryExpanded('analytical')">
+
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M11.47 7.72a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 1 1-1.06 1.06L12 9.31l-6.97 6.97a.75.75 0 0 1-1.06-1.06l7.5-7.5Z" clip-rule="evenodd"/>
+</svg>                                                    </a>
+                        <div class="flex flex-col gap-2 w-full">
+                            <div class="flex flex-row gap-2">
+                                <p class="font-bold flex grow">Analytical</p>
+                                <div>
+                                    <div wire:click="togglePermission('analytical')" class="relative inline-block w-11 h-5">
+    <input  id="switch-component" type="checkbox" class="peer appearance-none w-11 h-5 bg-slate-100 rounded-full checked:bg-primary cursor-pointer transition-colors duration-300"  />
+    <label for="switch-component" class="absolute top-0 left-0 w-5 h-5 bg-white rounded-full border border-slate-300 shadow-sm transition-transform duration-300 peer-checked:translate-x-6 peer-checked:border-slate-800 cursor-pointer">
+        
+    </label>
+</div>
+                                </div>
+                            </div>
+                            <p>
+                                Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics such as the number of visitors, bounce rate, traffic source, etc.
+                            </p>
+
+                            
+                        </div>
+                    </div>
+
+                
+                    <div class="flex flex-row gap-2 w-full text-gray-600 text-sm border-b border-b-gray-200 pb-2 items-start">
+                        <a href="#" wire:click="toggleCategoryExpanded('marketing')">
+
+                                                            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M11.47 7.72a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 1 1-1.06 1.06L12 9.31l-6.97 6.97a.75.75 0 0 1-1.06-1.06l7.5-7.5Z" clip-rule="evenodd"/>
+</svg>                                                    </a>
+                        <div class="flex flex-col gap-2 w-full">
+                            <div class="flex flex-row gap-2">
+                                <p class="font-bold flex grow">Marketing</p>
+                                <div>
+                                    <div wire:click="togglePermission('marketing')" class="relative inline-block w-11 h-5">
+    <input  id="switch-component" type="checkbox" class="peer appearance-none w-11 h-5 bg-slate-100 rounded-full checked:bg-primary cursor-pointer transition-colors duration-300"  />
+    <label for="switch-component" class="absolute top-0 left-0 w-5 h-5 bg-white rounded-full border border-slate-300 shadow-sm transition-transform duration-300 peer-checked:translate-x-6 peer-checked:border-slate-800 cursor-pointer">
+        
+    </label>
+</div>
+                                </div>
+                            </div>
+                            <p>
+                                Marketing cookies are used to understand and analyse the key performance indexes of the website which helps in delivering a better user experience for the visitors.
+                            </p>
+
+                            
+                        </div>
+                    </div>
+
+                
+                <div class="flex flex-col lg:flex-row gap-2 w-full mt-4">
+                    <a href="#" wire:click="savePreferences('none')" class="w-full lg:w-1/3 p-6 py-3 bg-black text-white text-center font-bold whitespace-nowrap hover:bg-back/75">Reject All</a>
+                    <a href="#" wire:click="savePreferences()" class="w-full lg:w-1/3 p-6 py-3 bg-primary text-white text-center font-bold whitespace-nowrap hover:bg-primary/75">Save My Preferences</a>
+                    <a href="#" wire:click="savePreferences('all')" class="w-full lg:w-1/3 p-6 py-3 bg-primary text-white text-center font-bold whitespace-nowrap hover:bg-primary/75">Accept All</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+    <script src="/livewire/livewire.min.js?id=df3a17f2"   data-csrf="wqjDHzruUD7O0dmMCkZdCGRtp4c4mbtjZArV4yWB" data-update-uri="/livewire/update" data-navigate-once="true"></script>
+</body>
+</html>
+
+

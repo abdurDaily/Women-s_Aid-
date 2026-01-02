@@ -1,0 +1,309 @@
+(function($) {
+  function showInitialFields() {
+    const check = $('.wpforms-field.donation-amount');
+
+    // Add  section numbering
+    let sectionNumber = 1;
+    $('.wpforms-field-divider h3').each(function() {
+      if(!$(this).find('.section-number').length) {
+        $(this).prepend('<span class="section-number">' + sectionNumber + '</span>');
+        sectionNumber++;
+      }
+    });
+
+    // Check for show/hide
+    if(check.length && check.hasClass('show-hide')) {
+      $('#complete-your-donation-message').remove();
+      $('.wpforms-field-container > .wpforms-field, .wpforms-submit-container, .wpforms-recaptcha-container').addClass('wpforms-hidden');
+      $('.wpforms-field-container > .wpforms-field.wpforms-field-divider').first().removeClass('wpforms-hidden');
+      $('.wpforms-field-container > .wpforms-field.donation-amount').removeClass('wpforms-hidden');
+      $('.wpforms-field-container > .wpforms-field.donation-amount input').each(function() {
+        $(this).prop('checked', false);
+      });
+      $('.wpforms-field-container > .wpforms-field.always-show').removeClass('wpforms-hidden');
+    }
+
+    $('.donation-amount input[type="radio"], .donation-amount-other input').on('click', function () {
+      showDonationMessage($(this));
+
+      $('.wpforms-field-container > .wpforms-field, .wpforms-submit-container, .wpforms-recaptcha-container').removeClass('wpforms-hidden');
+    });
+    $('.donation-amount-other input').on('keyup', function() {
+      showDonationMessage($(this));
+
+      $('.wpforms-field-container > .wpforms-field, .wpforms-submit-container, .wpforms-recaptcha-container').removeClass('wpforms-hidden');
+    });
+
+    $('body').on('click', '#complete-your-donation-message a', function () {
+      showInitialFields();
+    });
+  }
+
+  function showDonationMessage(selected) {
+    $('#complete-your-donation-message').remove();
+
+    // Is this a one-off or month donation
+    const type = selected.closest('form').find('.wpforms-field.donation-type input').val();
+    let amount = (isNaN(parseFloat(selected.data('amount'))) ? 0 : parseFloat(selected.data('amount')));
+    let otherAmount = (isNaN(parseFloat($('.donation-amount-other input').val())) ? 0 : parseFloat($('.donation-amount-other input').val()));
+    let parent;
+
+    if(amount == 0 && otherAmount == 0) {
+      return;
+    }
+
+    if(amount != 0) {
+      parent = selected.closest('.donation-amount');
+    } else {
+      parent = selected.closest('.donation-amount-other').siblings('.donation-amount');
+    }
+
+    amount = (amount == 0 ? otherAmount : amount);
+    amount = (amount % 1 != 0 ? amount.toFixed(2) : amount.toFixed(0));
+
+    $(parent).append('<div id="complete-your-donation-message"><p>Complete your £' + '' + amount + ' ' + type + ' donation</p><a class="change-amount" href="#">Change amount</a></div>');
+  }
+
+  function autoUpdateDonationAmountTotal() {
+    $('.donation-amount input[type="radio"], .donation-amount-other input').change(function() {
+      var donationAmountRadioChoice = $('.donation-amount input[type="radio"]:checked').data('amount');
+      if (donationAmountRadioChoice === '0.00') {
+        var total = $('.donation-amount-other input').val();
+      } else {
+        var total = donationAmountRadioChoice;
+      }
+
+      $('.donation-amount-total input').val(total);
+    });
+
+    $('.donation-amount-other input').change();
+  }
+
+  function autoUpdateDonationStartDate() {
+    $('.donation-frequency select, .donation-monthly-start-date select, .donation-quarterly-start-date select').change(function() {
+      var frequency = $('.donation-frequency select').find(':selected').val().toLowerCase();
+      if (!frequency) return;
+
+      var now = dayjs();
+      var paymentDayOfMonthDropdown = $('.donation-' + frequency + '-start-date select');
+      if (!paymentDayOfMonthDropdown.find(':selected').length) {
+        paymentDayOfMonthDropdown.val(paymentDayOfMonthDropdown.find('option:first').val());
+      }
+      var paymentDayOfMonth = paymentDayOfMonthDropdown.find(':selected').val();
+      paymentDayOfMonth = parseInt(paymentDayOfMonth);
+      if (!paymentDayOfMonth) return;
+
+      var currentDayOfWeek = now.day();
+      var earliestPossibleStartDate; // must be at least 10 working days in the future
+
+      if (currentDayOfWeek === 6) { // today is Saturday
+        earliestPossibleStartDate = now.add(16, 'day');
+      } else if (currentDayOfWeek === 0) { // today is Sunday
+        earliestPossibleStartDate = now.add(15, 'day');
+      } else {
+        earliestPossibleStartDate = now.add(14, 'day');
+      }
+
+      var actualStartDate;
+
+      if (earliestPossibleStartDate.date() <= paymentDayOfMonth) {
+        actualStartDate = earliestPossibleStartDate.date(paymentDayOfMonth);
+      } else {
+        actualStartDate = earliestPossibleStartDate.add(1, 'month');
+        actualStartDate = actualStartDate.date(paymentDayOfMonth);
+      }
+
+      $('.thankq-startDate input').val(actualStartDate.format('YYYY-MM-DD') + 'T00:00:00');
+      $('.donation-start-date').text(actualStartDate.format('DD/MM/YYYY'));
+    });
+
+    $('.donation-frequency select').change();
+  }
+
+  function autoUpdateFields() {
+    $('.donation-autoupdate').each(function() {
+      var fieldToAutoUpdate = $(this);
+      var fieldToAutoUpdateFromClass = '';
+      var fieldToAutoUpdateFromClassPrefix = 'donation-autoupdate-';
+      var classList = $(this).attr('class').split(/\s+/);
+
+      $.each(classList, function(index, className) {
+        if (className.indexOf(fieldToAutoUpdateFromClassPrefix) !== -1) {
+          fieldToAutoUpdateFromClass = className.replace(fieldToAutoUpdateFromClassPrefix, '');
+        }
+      });
+
+      if (fieldToAutoUpdateFromClass) {
+        $('.' + fieldToAutoUpdateFromClass).change(function() {
+          var regularInput = $(this).find('input[type="hidden"], input[type="number"], input[type="password"], input[type="tel"], input[type="text"]');
+          var radioButtons = $(this).find('input[type="radio"]');
+          var dropdowns = $(this).find('select');
+
+          if (regularInput.length) {
+            fieldToAutoUpdate.find('input').val(regularInput.first().val());
+          } else if (radioButtons.length) {
+            var checkedIndex = radioButtons.index(radioButtons.filter(':checked'));
+            fieldToAutoUpdate.find('input[type="radio"]').eq(checkedIndex).click();
+          } else if (dropdowns.length) {
+            var selectedIndex = dropdowns.first().prop('selectedIndex');
+            var value = fieldToAutoUpdate.find('select').find('option').eq(selectedIndex).val();
+            fieldToAutoUpdate.find('select').val(value);
+          }
+        });
+      }
+    });
+  }
+
+  function autoUpdateOneOffDonationSourceAndDestinationCodes(element, checkOthers) {
+    if ($(element).is(':hidden')) return;
+
+    var selectedValue = $(element).find(':selected').val();
+
+    if (selectedValue && selectedValue.indexOf('#') > -1) {
+      var selectedValuesArray = selectedValue.split('#');
+      $('.thankq-sourceCode').find('input').val(selectedValuesArray[0].trim());
+      $('.thankq-destinationCode').find('input').val(selectedValuesArray[1].trim());
+    }
+
+    if (checkOthers) {
+      // Check value of second dropdown that may have appeared
+      setTimeout(function() {
+        $('.donation-designation').each(function(index) {
+          if ($(this).is(':visible')) {
+            autoUpdateOneOffDonationSourceAndDestinationCodes($(this), false);
+          }
+        });
+      }, 1000);
+    }
+  }
+
+  function limitFieldLengths() {
+    // ThankQ limits most string fields to 50 characters
+    // ThankQ limits postcodes to 10 characters
+    $('input[type="password"], input[type="text"], textarea').each(function() {
+      if (!$(this).attr('maxlength')) {
+        const maxLengthCharacters = $(this).hasClass('wpforms-field-address-postal') ? '10' : '50';
+        $(this).prop('maxlength', maxLengthCharacters);
+        $(this).attr('maxlength', maxLengthCharacters);
+      }
+    });
+
+    // ThankQ limits email addresses to 100 characters
+    $('input[type="email"]').each(function() {
+      if (!$(this).attr('maxlength')) {
+        $(this).prop('maxlength', '100');
+        $(this).attr('maxlength', '100');
+      }
+    });
+
+    // ThankQ limits phone numbers to 30 characters -- we allow slightly less as country code can be added by WPForms
+    $('input[type="tel"]').each(function() {
+      if (!$(this).attr('maxlength')) {
+        $(this).prop('maxlength', '25');
+        $(this).attr('maxlength', '25');
+      }
+    });
+  }
+
+  function makeRequiredCountyFieldOptional() {
+    $('.wpforms-field-address-state').removeAttr('required');
+
+    $('form.wpforms-form').submit(function() {
+      var countyInput = $('.wpforms-field-address-state');
+
+      if (countyInput.val() === '') {
+        countyInput.val(' ');
+      }
+
+      return true;
+    });
+  }
+
+  function showField(jQueryElement) {
+    jQueryElement.show();
+    jQueryElement.find('input').val('');
+  }
+
+  function hideField(jQueryElement, dummyValue) {
+    jQueryElement.hide();
+    jQueryElement.find('input').val(dummyValue);
+  }
+
+  // WPForms automatically formats donations over £1,000 adding in a comma, which messes with the minimum amount logic which relies on the amount being a number
+  function otherAmountFixLargeDonations() {
+    setInterval(() => {
+      const otherAmountInput = $('.donation-amount-other input');
+      const otherAmountValue = otherAmountInput.val();
+
+      if (otherAmountValue && otherAmountValue.includes(','))
+        otherAmountInput.val(otherAmountValue.replace(/,/g, ''));
+    }, 500);
+  }
+
+  function scrollToThankYouMessageWhenAppears() {
+    var thankYouMessage = $('.wpforms-confirmation-scroll');
+
+    if (thankYouMessage.length) {
+      $([document.documentElement, document.body]).animate({
+        scrollTop: thankYouMessage.offset().top - 200
+      }, 250);
+
+      clearInterval(window.scrollToThankYouMessageWhenAppearsTimer);
+    }
+  }
+
+  function setOtherAmountMinimum() {
+    $('.donation-amount-other input').prop('min', 2).attr('min', 2);
+  }
+
+  function showHideBankAccountFields() {
+    $('.thankq-contact-country select.wpforms-field-address-country').change(function() {
+      var ukAccountNumberField = $('.thankq-accountNumber');
+      var ukSortCodeField = $('.thankq-sortCode');
+      var internationalIbanField = $('.thankq-iban');
+      var internationalBicField = $('.thankq-bic');
+
+      if ($(this).find(':selected').val() === 'GB') {
+        showField(ukAccountNumberField);
+        showField(ukSortCodeField);
+        hideField(internationalIbanField, 'GB12ABCD34567890123456');
+        hideField(internationalBicField, 'ABCDEF12ABC');
+      } else {
+        showField(internationalIbanField);
+        showField(internationalBicField);
+        hideField(ukAccountNumberField, '12345678');
+        hideField(ukSortCodeField, '123456');
+      }
+    });
+
+    $('.thankq-contact-country select.wpforms-field-address-country').change();
+  }
+
+  $(document).ready(function() {
+    var donationType = $('.donation-type input').val();
+
+    if (donationType) {
+      showInitialFields();
+      limitFieldLengths();
+      setOtherAmountMinimum();
+      autoUpdateFields();
+      makeRequiredCountyFieldOptional();
+      otherAmountFixLargeDonations();
+
+      window.scrollToThankYouMessageWhenAppearsTimer = setInterval(scrollToThankYouMessageWhenAppears, 250);
+
+      if (donationType === 'one-off') {
+        $('.donation-designation').change(function() {
+          autoUpdateOneOffDonationSourceAndDestinationCodes($(this), true);
+        });
+        // set source and destination codes after we're sure everthing's appeared on the page
+        setTimeout(function() { $('.donation-designation').change() }, 5000);
+        setTimeout(function() { $('.donation-designation').change() }, 10000);
+      } else if (donationType === 'regular') {
+        autoUpdateDonationStartDate();
+//         showHideBankAccountFields(); // no longer in use -- not using international bank account fields
+      }
+      autoUpdateDonationAmountTotal();
+    }
+  });
+})(jQuery);

@@ -1,0 +1,441 @@
+jQuery(function($) {
+
+    initialisePostcodeLookup();
+
+    $('.wpforms-form').on('wpformsBeforeFormSubmit', function(e) {
+        const form = $(this);
+        const hasBankValidation = form.parent().hasClass('bank-account-validation');
+        const hasPostcodeLookup = form.parent().hasClass('postcode-lookup');
+        let valid = true;
+
+        if(!hasBankValidation && !hasPostcodeLookup) {
+            return;
+        }
+
+        if(hasPostcodeLookup) {
+
+            // Don't do bank validation if the postcode validation failed
+            valid = doPostcodeValidation(e);
+            if(!valid) {
+                resetInvisibleRecaptcha(form);
+                e.preventDefault();
+
+                return;
+            }
+        }
+
+        if(hasBankValidation) {
+            valid = doBankAccountValidation(e);
+        }
+
+        // Postcode and/or bank validation was successful
+        if(valid) {
+
+            // We need to stop listening as this will make an infinite loop
+            $('.wpforms-form').off('wpformsBeforeFormSubmit');
+            // resetInvisibleRecaptcha(form);
+            // form.submit();
+            console.log('submitted');
+        } else {
+            resetInvisibleRecaptcha(form);
+            e.preventDefault();
+        }
+    });
+
+    function doPostcodeValidation(e) {
+
+        // Check postcodes/addresses have been entered
+        const form = $(e.target);
+
+        if(!form.length) {
+            return true;
+        }
+
+        const address = form.find('.wpforms-field-address');
+        const postcode =  address.find('.wpforms-field-address-postal');
+        const postcodeRegexFormula = /^[A-Z,a-z]{1,2}\d[A-Z,a-z\d]?\s*\d[A-Z,a-z]{2}$/;
+        const postcodeRegex = new RegExp(postcodeRegexFormula);
+
+        postcode.removeClass('wpforms-error');
+        postcode.siblings('.wpforms-error').remove();
+
+        // If UK is not selected then do not validate the postcode
+        if(form.find('select.wpforms-field-address-country').find(':selected').val().toLowerCase() != 'gb') {
+            return true;
+        } else {
+
+            // Country is UK and postcode is invalid
+            if(!postcodeRegex.test(postcode.val())) {
+                postcode.addClass('wpforms-error');
+                postcode.after(`<label class="wpforms-error" for="${postcode.prop('id')}">Please check your postcode.</label>`);
+
+                $([document.documentElement, document.body]).animate({
+                    scrollTop: address.offset().top - 200
+                }, 250);
+
+                resetInvisibleRecaptcha(form);
+                return false;
+            } else {
+                if(address.find('.wpforms-field-address-address1').val().trim() == '') {
+                    postcode.addClass('wpforms-error');
+                    postcode.after(`<label class="wpforms-error" for="${postcode.prop('id')}">Click to search for your address.</label>`);
+
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: address.offset().top - 200
+                    }, 250);
+
+                    resetInvisibleRecaptcha(form);
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+    function initialisePostcodeLookup() {
+        const containers = $('.wpforms-container.postcode-lookup');
+
+        if(!containers.length) {
+            return;
+        }
+
+        // Create a popup for when needed
+        $('body').append($('<div class="postcoder-background hidden"><div class="popup"><a href="#" class="close"><i class="fas fa-times"></i></a><div class="content"></div></div></div>'))
+
+        // Look for WPForms address field types with a "postal" field
+        containers.find('input.wpforms-field-address-postal').each(function() {
+            addPostcoderLookupButton($(this));
+        });
+
+        // Show lookup on click
+        $('body').on('click', '.postcoder-lookup', function(e) {
+            e.preventDefault();
+
+            // Find addresses for the entered postcode
+            getPostcodeAddresses($(this));
+        });
+
+        // Hide popup on background click
+        $('body').on('click', '.postcoder-background', function(e) {
+            e.preventDefault();
+
+            hidePostcoderPopup();
+        });
+
+        // Hide popup on clos ebutton click
+        $('body').on('click', '.postcoder-background .popup > .close', function(e) {
+            e.preventDefault();
+
+            hidePostcoderPopup();
+        });
+
+        // Select an address
+        $('body').on('click', '.postcoder-result', function(e) {
+            e.preventDefault();
+
+            let postcodeElement = $('#' + $(this).data('element'));
+            const isWPFormsField = postcodeElement.hasClass('wpforms-field-address-postal');
+            let container;
+            let postcode = $(this).data('postcode');
+            let address1 = $(this).data('address1');
+            let address2 = $(this).data('address2');
+            let city = $(this).data('city');
+            let county = $(this).data('county');
+
+            if(isWPFormsField) {
+
+                container = postcodeElement.closest('.wpforms-field-address');
+
+                container.find('.wpforms-field-address-address1').val(address1)
+                if(address2 != 'undefined') {
+                    container.find('.wpforms-field-address-address2').val(address2)
+                }
+                container.find('.wpforms-field-address-city').val(city);
+                container.find('.wpforms-field-address-state').val(county);
+
+                container.find('.wpforms-field-row').show();
+            }
+        });
+
+        // Add address manually
+        $('body').on('click', '.postcoder-background .add-manually', function(e) {
+            const postcodeElement = $('#' + $(this).closest('.popup').data('element'));
+            const lookupElement = postcodeElement.siblings('.postcoder-lookup');
+
+            showPostcoderAddressFields(lookupElement);
+        });
+    }
+    function doBankAccountValidation(e) {
+
+        const form = $(e.target);
+        let valid = true;
+        const bankAccountValidationClasses = ['thankq-bankName', 'thankq-sortCode', 'thankq-accountNumber', 'thankq-accountName'];
+        let validations = {
+            'thankq-bankName': { value: '', isValid: false },
+            'thankq-sortCode': { value: '', isValid: false },
+            'thankq-accountNumber': { value: '', isValid: false },
+            'thankq-accountName': { value: '', isValid: false }
+        };
+
+        // Check each field is valid.
+        $.each(bankAccountValidationClasses, function(classIndex, field) {
+            const element = form.find('.' + field + ' > input');
+
+            if (!element.length) {
+                return false;
+            }
+
+            // Keep track of changes.
+            validations[field].value = element.val();
+            validations[field].isValid = (element.hasClass('wpforms-valid') && !element.hasClass('wpforms-error'));
+            if (!element.hasClass('wpforms-valid') || element.hasClass('wpforms-error')) {
+                valid = false;
+
+                return false;
+            }
+        });
+
+        if (valid) {
+            const accountName = form.find('.thankq-accountName');
+            const bankName = form.find('.thankq-bankName');
+
+            accountName.find('.validating-bank-details').remove();
+            accountName.append($('<div class="validating-bank-details"><i class="fas fa-circle-notch fa-spin"></i><span>Validating your bank details.  Please wait...</span></div>'));
+
+            $([document.documentElement, document.body]).animate({
+                scrollTop: bankName.offset().top - 200
+            }, 250);
+
+            // Prevent form submission and validate bank account.
+            return validateBankAccount(form);
+        } else {
+            return false;
+        }
+    }
+    function validateBankAccount(form) {
+        const sortCode = form.find('.thankq-sortCode > input').val();
+        const accountNumber = form.find('.thankq-accountNumber > input').val();
+        const bankName = form.find('.thankq-bankName > input');
+        let valid = false;
+
+        // Return a Promise for the AJAX request.
+        $.ajax({
+            url: 'https://ws.postcoder.com/pcw/' + postcoderParams.APIKey + '/bank',
+            type: 'post',
+            async: false,
+            data: {
+                sortcode: sortCode,
+                accountnumber: accountNumber
+            },
+            success: function(data, status) {
+                if (!data.valid) {
+                    let message = '';
+
+                    switch (data.stateid) {
+                        case -1:
+                            message = 'The sortcode entered is invalid';
+                            break;
+                        case -2:
+                            message = 'The sortcode and account number combination entered are invalid';
+                            break;
+                    }
+
+                    form.find('.validating-bank-details').addClass('danger');
+                    form.find('.validating-bank-details').find('i').removeClass('fa-spin fa-circle-notch').addClass('fa-close');
+                    form.find('.validating-bank-details').find('span').html(message);
+
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: form.find('.thankq-bankName').offset().top - 200
+                    }, 250);
+                } else {
+                    bankName.val(data.bankname);
+                    form.find('.validating-bank-details').addClass('success');
+                    form.find('.validating-bank-details').find('i').removeClass('fa-spin fa-circle-notch').addClass('fa-tick');
+                    form.find('.validating-bank-details').find('span').html('Your bank account information has been validated, we will now process your donation');
+                    form.addClass('bank-account-validated');
+
+                    setTimeout(() => {
+                        $([document.documentElement, document.body]).animate({
+                            scrollTop: form.find('.wpforms-submit').offset().top - 200
+                        }, 250);
+                    }, 1000);
+
+                    valid = true;
+                    console.log('Set valid as true');
+                }
+            },
+            fail: function(result) {
+                form.find('.validating-bank-details').addClass('danger');
+                form.find('.validating-bank-details').find('i').removeClass('fa-spin fa-circle-notch');
+                form.find('.validating-bank-details').find('span').html('There was an issue validating your bank details, they will be checked later manually');
+                form.addClass('bank-account-validated');
+
+                $([document.documentElement, document.body]).animate({
+                    scrollTop: form.find('.thankq-bankName').offset().top - 200
+                }, 250);
+            }
+        });
+
+        console.log('Retuerned valid as: ' + valid);
+        return valid;
+    }
+
+    function resetInvisibleRecaptcha(form) {
+        const recaptchaContainer = form.find('.wpforms-recaptcha-container');
+        let recaptchaID = form.find('.wpforms-submit').get(0).recaptchaID;
+
+        if (recaptchaID !== undefined && recaptchaID !== null) {
+            grecaptcha.reset(recaptchaID);
+        } else if (recaptchaContainer.length) {
+            recaptchaID = recaptchaContainer.find('.g-recaptcha').data('recaptcha-id');
+            if (recaptchaID !== undefined && recaptchaID !== null) {
+                grecaptcha.reset(recaptchaID);
+            }
+        }
+    }
+
+    function addPostcoderLookupButton(element) {
+        const id = element.attr('id');
+        const isWPFormsField = element.hasClass('wpforms-field-address-postal');
+        const lookup = $('<a href="#" class="postcoder-lookup ' + (isWPFormsField ? 'wpform' : '') + '" data-postcoder_element="' + id + '"><i class="fas fa-search"></i></a>');
+        const parent = element.parent();
+
+        const elementMidPoint = (element.position().top + element.outerHeight()) / 2;
+        lookup.css('top', elementMidPoint);
+
+        parent.css('position', 'relative');
+        parent.append(lookup);
+
+        // Now hide the relevant fields
+        hidePostcoderAddressFields(lookup);
+    }
+    function getPostcodeAddresses(element) {
+        const id = element.data('postcoder_element');
+        const postcodeElement = $('#' + id);
+        const postcode = postcodeElement.val().trim();
+        const isWPFormsField = element.hasClass('wpform');
+
+        // Make sure the postcode is valid
+        const postcodeRegexFormula = /^[A-Z,a-z]{1,2}\d[A-Z,a-z\d]?\s*\d[A-Z,a-z]{2}$/;
+        const postcodeRegex = new RegExp(postcodeRegexFormula);
+
+        // Rmeove existing error message
+        if(isWPFormsField) {
+            postcodeElement.siblings('.wpforms-error').remove();
+        }
+
+        if(!postcodeRegex.test(postcode)) {
+            let error = false;
+
+            if(isWPFormsField) {
+                error = $('<label class="wpforms-error" for="' + id + '">Please check your postcode</label>');
+            }
+
+            if(error !== false) {
+                postcodeElement.after(error);
+            }
+
+            return;
+        }
+
+        showPostcoderResults(element, postcode);
+    }
+    function showPostcoderResults(element, postcode) {
+        const popup = $('.postcoder-background');
+        popup.find('.popup').data('element', element.data('postcoder_element'));
+
+        $.get('https://ws.postcoder.com/pcw/' + postcoderParams.APIKey + '/address/uk/' + postcode + '?lines=2', function(data, status) {
+            if(data === undefined || data.length == 0) {
+                showPostcoderMessage('We couldn\'t find your address, please <a href="#" class="add-manually">enter it manually</a>', 'Postcode not found');
+
+                return;
+            }
+
+            let message = '<div class="message">';
+            let odd = true;
+
+            message += '<ul>';
+            data.forEach(function(item) {
+                message += '<li class="' + (odd ? 'odd' : 'even') + '"><a href="#" data-element="' + element.data('postcoder_element') + '" data-address1="' + item.addressline1 + '" data-address2="' + item.addressline2 + '" data-city="' + item.posttown + '" data-county="' + item.county + '" data-postcode="' + item.postcode + '" class="postcoder-result">' + item.summaryline + '</a></li>';
+                odd = !odd;
+            });
+            message += '</ul></div>';
+
+            popup.find('.content').empty().append(message);
+
+            showPostcoderMessage($(message), 'Please select your address', 'If your address is not listed, you can <a href="#" class="add-manually">Add it manually</a>');
+        }).fail(function(result) {
+
+            // Say we couldn't find the postcode and to manually enter the address
+            showPostcoderMessage('We couldn\'t find your address, please <a href="#" class="add-manually">enter it manually</a>', 'Postcode not found');
+
+            return;
+        });
+
+    }
+    function showPostcoderMessage(message, title = '', footer = '') {
+        const background = $('.postcoder-background');
+        const popup = background.find('.popup');
+        const content = $('<div class="content"></div>');
+
+        content.removeClass('has-title has-footer');
+
+        if(typeof message === 'string') {
+            message = $('<p class="message">' + message + '</p>');
+        }
+
+        popup.empty();
+
+        if(title != '') {
+            if(typeof title === 'string') {
+                title = $('<div class="title">' + title + '</div>');
+            }
+            popup.append(title);
+            popup.addClass('has-title');
+        }
+
+        content.append(message);
+        popup.append(content);
+
+        if(footer != '') {
+            if(typeof footer === 'string') {
+                footer = $('<div class="footer">' + footer + '</div>');
+            }
+            popup.append(footer);
+            popup.addClass('has-footer');
+        }
+
+        showPostcoderPopup();
+    }
+    function showPostcoderPopup() {
+        const background = $('.postcoder-background');
+
+        background.removeClass('hidden');
+    }
+    function hidePostcoderPopup() {
+        const background = $('.postcoder-background');
+
+        background.addClass('hidden');
+    }
+    function hidePostcoderAddressFields(element) {
+        const parent = element.closest('.wpforms-field-address');
+        parent.find('.wpforms-field-row').hide();
+        element.closest('.wpforms-field-row').show();
+
+        // Add a listener in case the country is changed
+        parent.find('.wpforms-field-row .wpforms-field-address-country').on('change', function(e) {
+            if($(this).val().trim().toLowerCase() != 'gb') {
+                showPostcoderAddressFields(element);
+                element.hide();
+            } else {
+                $(this).off(e);
+                hidePostcoderAddressFields(element);
+                element.show();
+            }
+        });
+    }
+    function showPostcoderAddressFields(element) {
+        const parent = element.closest('.wpforms-field-address');
+        parent.find('.wpforms-field-row').show();
+    }
+});
